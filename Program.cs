@@ -14,8 +14,8 @@ namespace EmailProcessor
             bool bProcessEmail = false;
             bool bCheckEmail = true;
 
-            var clientId = "d835d41e-e5ca-46b3-baf9-6976997a2513";
-            var tenantId = "6bd42e0d-305c-49ae-b9ac-6df48201b7d4";
+            var clientId = "";
+            var tenantId = "";
 
             // Create the credential
             var credential = new InteractiveBrowserCredential(new InteractiveBrowserCredentialOptions
