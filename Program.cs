@@ -11,11 +11,11 @@ namespace EmailProcessor
     {
         static async Task Main()
         {
-            bool bProcessEmail = false;
-            bool bCheckEmail = true;
+            bool bProcessEmail = true;
+            bool bCheckEmail = false;
 
-            var clientId = "";
-            var tenantId = "";
+            var clientId = "d835d41e-e5ca-46b3-baf9-6976997a2513";
+            var tenantId = "6bd42e0d-305c-49ae-b9ac-6df48201b7d4";
 
             // Create the credential
             var credential = new InteractiveBrowserCredential(new InteractiveBrowserCredentialOptions
@@ -34,9 +34,9 @@ namespace EmailProcessor
             Console.WriteLine("Getting emails from inbox...");
 
             var folders = await graphClient.Me.MailFolders.GetAsync();
-            MailFolder? targetFolder = folders!.Value!.FirstOrDefault(f => string.Equals(f.DisplayName, "Extract2", StringComparison.OrdinalIgnoreCase));
+            MailFolder? targetFolder = folders!.Value!.FirstOrDefault(f => string.Equals(f.DisplayName, "Extract", StringComparison.OrdinalIgnoreCase));
             MailFolder? destinationFolder = folders!.Value!.FirstOrDefault(f => string.Equals(f.DisplayName, "Done", StringComparison.OrdinalIgnoreCase));
-            MailFolder? destinationFolder2 = folders!.Value!.FirstOrDefault(f => string.Equals(f.DisplayName, "Extract5", StringComparison.OrdinalIgnoreCase));
+            MailFolder? destinationFolder2 = folders!.Value!.FirstOrDefault(f => string.Equals(f.DisplayName, "Extract", StringComparison.OrdinalIgnoreCase));
             if (targetFolder == null || destinationFolder == null || destinationFolder2 == null)
             {
                 Console.WriteLine("Folder not found!");
@@ -60,7 +60,7 @@ namespace EmailProcessor
                     {
                         for (int i = 0; i < messages.Value.Count; i++)
                         {
-                            Microsoft.Graph.Models.Message message = messages.Value[i];
+                            Message message = messages.Value[i];
                             if (message == null)
                             {
                                 continue;
